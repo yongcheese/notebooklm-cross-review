@@ -48,11 +48,22 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
 
 ---
 
-## 安裝 plugin
+## 安裝（兩種方式擇一，或都裝也可以）
 
-### 方法 A — 從 GitHub（最方便分享）
+兩種方式差別在於**之後打指令想打多短**，先看下面對照表再選：
 
-在 Claude Code 裡：
+| | Plugin 安裝 | 手動複製安裝 |
+|---|---|---|
+| 好處 | 之後可以透過 plugin 機制一鍵更新 | 指令最短，跟作者本人用的完全一樣 |
+| 缺點 | 明確指令要多打一段 plugin 名稱 | 之後 skill 更新要自己重新複製一次 |
+| 自然語言呼叫 | ✅（例如「幫我審一下企劃書」） | ✅（例如「幫我審一下企劃書」） |
+| 明確指令呼叫 | `/notebooklm-cross-review:交叉分析skill` | `/交叉分析skill` |
+
+不確定選哪個就選「方式 A」，兩種都裝也不會衝突。
+
+### 方式 A — Plugin 安裝（推薦，之後好更新）
+
+**從 GitHub（最方便分享）**，在 Claude Code 裡：
 
 ```
 /plugin marketplace add yongcheese/notebooklm-cross-review
@@ -61,9 +72,7 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
 
 或直接打 `/plugin`，在面板裡找到 **NotebookLM Cross-Review** 按 **Install**。
 
-### 方法 B — 從本機資料夾（不用 GitHub）
-
-把這個資料夾放到電腦任一處，然後在 Claude Code 裡：
+**或從本機資料夾（不用 GitHub）**：把這個資料夾放到電腦任一處，然後：
 
 ```
 /plugin marketplace add /path/to/notebooklm-cross-review
@@ -72,11 +81,26 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
 
 裝完**重開 Claude Code**。
 
+### 方式 B — 手動複製安裝（想打跟作者一樣的短指令 `/交叉分析skill`）
+
+1. 下載或 `git clone` 這個 repo：
+   ```
+   git clone https://github.com/yongcheese/notebooklm-cross-review.git
+   ```
+2. 把裡面的 `plugins/notebooklm-cross-review/skills/交叉分析skill` 整個資料夾，
+   複製到你自己的 `~/.claude/skills/` 資料夾底下（複製過去後路徑會變成
+   `~/.claude/skills/交叉分析skill`）。
+3. **重開 Claude Code**。
+
+這樣裝完之後就能直接打 `/交叉分析skill`，不需要任何 plugin 名稱前綴。缺點是
+以後這個 skill 有更新，不會自動跟著更新，要重新下載一次、把資料夾覆蓋過去。
+
 ---
 
 ## 怎麼用
 
-裝好、也建立好「交叉分析」筆記本之後，有兩種方式可以叫它動起來：
+裝好（方式 A 或 B 都算裝好）、也建立好「交叉分析」筆記本之後，有兩種方式可以
+叫它動起來：
 
 **方式一（推薦，不用背指令）**：直接跟 Claude Code 說類似：
 
@@ -84,16 +108,16 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
 - 「這份 Demo 會不會翻車」
 - 「交叉分析一下我的願景文件和企劃書」
 
-Claude Code 會自動認出這是要用這個 skill，不需要打任何指令。
+Claude Code 會自動認出這是要用這個 skill，不需要打任何指令，不管你是用方式 A
+還是方式 B 安裝都一樣。
 
-**方式二（明確指定，適合怕講的話 Claude 聽不懂的人）**：直接打指令
+**方式二（明確指定，適合怕講的話 Claude 聽不懂的人）**：直接打指令，
+指令長怎樣要看你當初怎麼安裝的（見上方安裝章節的對照表）：
 
-```
-/notebooklm-cross-review:交叉分析skill
-```
+- 用**方式 A（plugin）**安裝：`/notebooklm-cross-review:交叉分析skill`
+- 用**方式 B（手動複製）**安裝：`/交叉分析skill`
 
-不確定裝好了沒、或忘記指令長怎樣，可以打 `/` 叫出選單，裡面找
-**notebooklm-cross-review** 這個 plugin 底下的 skill 即可。
+不確定裝好了沒、或忘記指令長怎樣，可以打 `/` 叫出選單找找看。
 
 不管用哪一種方式，Claude Code 都會問你要交叉分析哪些檔案，至少需要準備：
 
