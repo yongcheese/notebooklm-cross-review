@@ -41,9 +41,13 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
    「交叉分析」**的筆記本（名字要一模一樣，這是 skill 找筆記本的依據）。
 2. 第一次實際使用這個 skill（見下方「怎麼用」）時，如果你的 Google 帳號還沒
    在 NotebookLM 登入過，Claude Code 會自動偵測到並跳出瀏覽器視窗引導你登入——
-   帳密由你自己在瀏覽器裡輸入，Claude 不會代替你輸入或看到密碼，登入一次之後
-   之後每次使用都不用再登入。
-3. 不需要額外先做什麼「觸發」的動作，直接照下方「怎麼用」開始使用即可，登入
+   帳密由你自己在瀏覽器裡輸入，Claude 不會代替你輸入或看到密碼。
+3. **第一次使用時，這個登入畫面可能會跳出兩次，這是正常的，不是重複或卡住**：
+   這個 skill 背後用了兩個各自獨立、各自有自己瀏覽器身分的工具（NotebookLM
+   本身一次、負責自動清理與備援上傳的瀏覽器自動化一次），所以可能會被要求
+   登入 Google 帳號兩次，都用同一個帳號登入即可。兩次都登入完成後，之後每次
+   使用都不用再登入。
+4. 不需要額外先做什麼「觸發」的動作，直接照下方「怎麼用」開始使用即可，登入
    跟找筆記本都是 skill 自己第一次執行時會處理的事。
 
 ---
@@ -83,10 +87,13 @@ claude mcp add --scope user playwright -- npx -y @playwright/mcp@latest
 
 ### 方式 B — 手動複製安裝（想打跟作者一樣的短指令 `/交叉分析skill`）
 
-1. 下載或 `git clone` 這個 repo：
-   ```
-   git clone https://github.com/yongcheese/notebooklm-cross-review.git
-   ```
+1. 下載這個 repo，不需要會用 git，兩種方式擇一：
+   - **不會用 git 的人**：打開 [GitHub 頁面](https://github.com/yongcheese/notebooklm-cross-review)，
+     按右上角綠色的 **Code** 按鈕 → **Download ZIP**，下載後解壓縮即可。
+   - **習慣用 git 的人**：
+     ```
+     git clone https://github.com/yongcheese/notebooklm-cross-review.git
+     ```
 2. 把裡面的 `plugins/notebooklm-cross-review/skills/交叉分析skill` 整個資料夾，
    複製到你自己的 `~/.claude/skills/` 資料夾底下（複製過去後路徑會變成
    `~/.claude/skills/交叉分析skill`）。
