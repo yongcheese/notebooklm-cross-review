@@ -1,0 +1,11 @@
+{
+  "name": "notebooklm-cross-review",
+  "displayName": "NotebookLM Cross-Review",
+  "version": "1.0.0",
+  "description": "讓 NotebookLM 扮演產品交叉審計官，系統化比對願景、企劃、技術限制、實機展示是否一致，反覆修正到核准為止，避免 Demo 現場翻車。",
+  "author": {
+    "name": "Yong-Ci Chang"
+  },
+  "keywords": ["notebooklm", "cross-review", "demo-safety", "product-review", "playwright"],
+  "license": "MIT"
+}

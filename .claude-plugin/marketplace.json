@@ -1,0 +1,14 @@
+{
+  "name": "notebooklm-cross-review",
+  "description": "用 NotebookLM 當「產品交叉審計官」，在正式提案、上台簡報或 Demo 前，自動比對願景、企劃承諾、技術限制、實機展示是否一致，找出過度承諾與 Demo 翻車風險。",
+  "owner": {
+    "name": "Yong-Ci Chang"
+  },
+  "plugins": [
+    {
+      "name": "notebooklm-cross-review",
+      "source": "./plugins/notebooklm-cross-review",
+      "description": "透過 Claude Code 與 NotebookLM 交叉審核，反覆修正文件直到 NotebookLM 明確核准，避免 Demo 現場翻車。"
+    }
+  ]
+}
